@@ -8,18 +8,25 @@
             "cover": "images/persona5.jpg"
         },
         {
-            "title": "Nookie",
-            "artist": "Limp Bizkit",
-            "album": "Significant Other",
-            "src": "sounds/limpbizkit-nookie.mp3",
-            "cover": "images/significant_other.jpg"
+            "title": "Slip Away",
+            "artist": "Blue Beat Review",
+            "album": "Slip Away",
+            "src": "sounds/slip_away-blue_beat_review.mp3",
+            "cover": "images/slip_away.jpg"
         },
         {
-            "title": "Electric Pulse",
-            "artist": "SynthRider",
-            "album": "Cyber City",
-            "src": "sounds/synthrider-electric-pulse.mp3",
-            "cover": "images/cover3.jpg"
+            "title": "Crawling",
+            "artist": "Linkin Park",
+            "album": "Hybrid Theory",
+            "src": "sounds/crawling-linkin_park.mp3",
+            "cover": "images/hybrid_theory.jpg"
+        },
+        {
+            "title": "Overrated (feat. Ruby Jay)",
+            "artist": "The Soundlings",
+            "album": "Would It Matter",
+            "src": "sounds/overrated-the_soundlings_rubyjay.mp3",
+            "cover": "images/would_it_matter.jpg"
         }
     ]
 }
