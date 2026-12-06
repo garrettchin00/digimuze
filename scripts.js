@@ -1,23 +1,32 @@
 // Index and Search
 // ==========================================
 // 0. TRACK CATALOG DATA
-// Replace these placeholders with your actual audio & cover file paths
 // ==========================================
+const tracks = [];
+
 fetch('data/tracks.json')
     .then(response => response.json())
     .then(data => {
         if (Array.isArray(data.tracks)) {
-            tracks.length = 0; // Clear existing tracks
+            tracks.length = 0;
             data.tracks.forEach(track => tracks.push(track));
-            // Re-render Home and Search pages if they exist
+
+            // Render Home page track list if on index.html
             if (homeTrackList) {
                 homeTrackList.innerHTML = '';
                 tracks.forEach((track, index) => {
                     homeTrackList.appendChild(createTrackCard(track, index));
                 });
             }
+
+            // Render Search page results if on search.html
             if (searchResultsContainer && searchInput) {
-                filterTracks(searchInput.value);
+                const urlParams = new URLSearchParams(window.location.search);
+                const initialQuery = urlParams.get('q') || searchInput.value;
+                if (initialQuery) {
+                    searchInput.value = initialQuery;
+                }
+                filterTracks(initialQuery);
             }
         } else {
             console.error('Invalid tracks data format.');
@@ -89,11 +98,13 @@ function togglePlayPause() {
 }
 
 function playNextTrack() {
+    if (tracks.length === 0) return;
     const nextIndex = (currentTrackIndex + 1) % tracks.length;
     loadAndPlayTrack(nextIndex);
 }
 
 function playPrevTrack() {
+    if (tracks.length === 0) return;
     const prevIndex = (currentTrackIndex - 1 + tracks.length) % tracks.length;
     loadAndPlayTrack(prevIndex);
 }
@@ -171,12 +182,6 @@ function createTrackCard(track, index) {
 // ==========================================
 const homeTrackList = document.getElementById('track-list');
 
-if (homeTrackList) {
-    tracks.forEach((track, index) => {
-        homeTrackList.appendChild(createTrackCard(track, index));
-    });
-}
-
 // ==========================================
 // 3. SEARCH PAGE LOGIC (search.html)
 // ==========================================
@@ -184,31 +189,32 @@ const searchResultsContainer = document.getElementById('search-results');
 const searchForm = document.querySelector('.search-form');
 const searchInput = document.querySelector('.search-input');
 
+function renderSearchResults(results) {
+    if (!searchResultsContainer) return;
+    searchResultsContainer.innerHTML = '';
+
+    if (results.length === 0) {
+        searchResultsContainer.innerHTML = '<p class="no-results">No songs, artists, or albums found.</p>';
+        return;
+    }
+
+    results.forEach(track => {
+        const originalIndex = tracks.indexOf(track);
+        searchResultsContainer.appendChild(createTrackCard(track, originalIndex));
+    });
+}
+
+function filterTracks(query) {
+    const cleanQuery = query.trim().toLowerCase();
+    const filtered = tracks.filter(track =>
+        track.title.toLowerCase().includes(cleanQuery) ||
+        track.artist.toLowerCase().includes(cleanQuery) ||
+        track.album.toLowerCase().includes(cleanQuery)
+    );
+    renderSearchResults(filtered);
+}
+
 if (searchResultsContainer && searchInput) {
-    function renderSearchResults(results) {
-        searchResultsContainer.innerHTML = '';
-
-        if (results.length === 0) {
-            searchResultsContainer.innerHTML = '<p class="no-results">No songs, artists, or albums found.</p>';
-            return;
-        }
-
-        results.forEach(track => {
-            const originalIndex = tracks.indexOf(track);
-            searchResultsContainer.appendChild(createTrackCard(track, originalIndex));
-        });
-    }
-
-    function filterTracks(query) {
-        const cleanQuery = query.trim().toLowerCase();
-        const filtered = tracks.filter(track =>
-            track.title.toLowerCase().includes(cleanQuery) ||
-            track.artist.toLowerCase().includes(cleanQuery) ||
-            track.album.toLowerCase().includes(cleanQuery)
-        );
-        renderSearchResults(filtered);
-    }
-
     if (searchForm) {
         searchForm.addEventListener('submit', (e) => {
             e.preventDefault();
@@ -219,15 +225,4 @@ if (searchResultsContainer && searchInput) {
     searchInput.addEventListener('input', () => {
         filterTracks(searchInput.value);
     });
-
-    // Check if redirected from index.html with ?q=query
-    const urlParams = new URLSearchParams(window.location.search);
-    const initialQuery = urlParams.get('q');
-
-    if (initialQuery) {
-        searchInput.value = initialQuery;
-        filterTracks(initialQuery);
-    } else {
-        renderSearchResults(tracks);
-    }
 }
