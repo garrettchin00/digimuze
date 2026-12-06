@@ -1,11 +1,11 @@
 {
     "tracks": [
         {
-            "title": "Midnight Echoes",
-            "artist": "Luna Wave",
-            "album": "Neon Horizons",
-            "src": "audio/track1.mp3",
-            "cover": "images/cover1.jpg"
+            "title": "Tokyo Daylight",
+            "artist": "Lyn & Shoji Meguro",
+            "album": "Persona 5 Original Soundtrack",
+            "src": "sounds/Shoji Meguro & Lyn - Tokyo Daylight.mp3",
+            "cover": "images/persona5.jpg"
         },
         {
             "title": "Golden Hour",
