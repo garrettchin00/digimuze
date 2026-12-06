@@ -1,0 +1,25 @@
+{
+    "tracks": [
+        {
+            "title": "Midnight Echoes",
+            "artist": "Luna Wave",
+            "album": "Neon Horizons",
+            "src": "audio/track1.mp3",
+            "cover": "images/cover1.jpg"
+        },
+        {
+            "title": "Golden Hour",
+            "artist": "Solaris",
+            "album": "Daydream",
+            "src": "audio/track2.mp3",
+            "cover": "images/cover2.jpg"
+        },
+        {
+            "title": "Electric Pulse",
+            "artist": "SynthRider",
+            "album": "Cyber City",
+            "src": "audio/track3.mp3",
+            "cover": "images/cover3.jpg"
+        }
+    ]
+}

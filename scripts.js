@@ -3,29 +3,27 @@
 // 0. TRACK CATALOG DATA
 // Replace these placeholders with your actual audio & cover file paths
 // ==========================================
-const tracks = [
-    {
-        title: "Midnight Echoes",
-        artist: "Luna Wave",
-        album: "Neon Horizons",
-        src: "audio/track1.mp3",
-        cover: "images/cover1.jpg"
-    },
-    {
-        title: "Golden Hour",
-        artist: "Solaris",
-        album: "Daydream",
-        src: "audio/track2.mp3",
-        cover: "images/cover2.jpg"
-    },
-    {
-        title: "Electric Pulse",
-        artist: "SynthRider",
-        album: "Cyber City",
-        src: "audio/track3.mp3",
-        cover: "images/cover3.jpg"
-    }
-];
+fetch('data/tracks.json')
+    .then(response => response.json())
+    .then(data => {
+        if (Array.isArray(data.tracks)) {
+            tracks.length = 0; // Clear existing tracks
+            data.tracks.forEach(track => tracks.push(track));
+            // Re-render Home and Search pages if they exist
+            if (homeTrackList) {
+                homeTrackList.innerHTML = '';
+                tracks.forEach((track, index) => {
+                    homeTrackList.appendChild(createTrackCard(track, index));
+                });
+            }
+            if (searchResultsContainer && searchInput) {
+                filterTracks(searchInput.value);
+            }
+        } else {
+            console.error('Invalid tracks data format.');
+        }
+    })
+    .catch(error => console.error('Error loading tracks:', error));
 
 // ==========================================
 // 1. SHARED AUDIO & PLAYER BAR LOGIC
