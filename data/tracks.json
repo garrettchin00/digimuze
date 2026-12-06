@@ -8,17 +8,17 @@
             "cover": "images/persona5.jpg"
         },
         {
-            "title": "Golden Hour",
-            "artist": "Solaris",
-            "album": "Daydream",
-            "src": "audio/track2.mp3",
-            "cover": "images/cover2.jpg"
+            "title": "Nookie",
+            "artist": "Limp Bizkit",
+            "album": "Significant Other",
+            "src": "sounds/limpbizkit-nookie.mp3",
+            "cover": "images/significant_other.jpg"
         },
         {
             "title": "Electric Pulse",
             "artist": "SynthRider",
             "album": "Cyber City",
-            "src": "audio/track3.mp3",
+            "src": "sounds/synthrider-electric-pulse.mp3",
             "cover": "images/cover3.jpg"
         }
     ]
