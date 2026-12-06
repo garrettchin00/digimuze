@@ -1,17 +1,64 @@
 // Index and Search
 // ==========================================
+// 0. TRACK CATALOG DATA
+// Replace these placeholders with your actual audio & cover file paths
+// ==========================================
+const tracks = [
+    {
+        title: "Midnight Echoes",
+        artist: "Luna Wave",
+        album: "Neon Horizons",
+        src: "audio/track1.mp3",
+        cover: "images/cover1.jpg"
+    },
+    {
+        title: "Golden Hour",
+        artist: "Solaris",
+        album: "Daydream",
+        src: "audio/track2.mp3",
+        cover: "images/cover2.jpg"
+    },
+    {
+        title: "Electric Pulse",
+        artist: "SynthRider",
+        album: "Cyber City",
+        src: "audio/track3.mp3",
+        cover: "images/cover3.jpg"
+    }
+];
+
+// ==========================================
 // 1. SHARED AUDIO & PLAYER BAR LOGIC
 // ==========================================
 const audioPlayer = document.getElementById('audio-player');
 const playerCover = document.getElementById('player-cover');
 const playerTitle = document.getElementById('player-title');
 const playerArtist = document.getElementById('player-artist');
-const playPauseBtn = document.getElementById('play-pause-btn');
 
+const playBtn = document.getElementById('play-btn');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+
+const progressBar = document.getElementById('progress-bar');
+const currentTimeEl = document.getElementById('current-time');
+const totalDurationEl = document.getElementById('total-duration');
+const volumeSlider = document.getElementById('volume-slider');
+
+let currentTrackIndex = 0;
 let isPlaying = false;
 
-function loadAndPlayTrack(track) {
-    if (!track || !audioPlayer) return;
+function formatTime(seconds) {
+    if (isNaN(seconds)) return "0:00";
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+}
+
+function loadAndPlayTrack(index) {
+    if (index < 0 || index >= tracks.length || !audioPlayer) return;
+
+    currentTrackIndex = index;
+    const track = tracks[currentTrackIndex];
 
     audioPlayer.src = track.src;
 
@@ -29,7 +76,7 @@ function togglePlayPause() {
     if (!audioPlayer) return;
 
     if (!audioPlayer.src) {
-        loadAndPlayTrack(tracks[0]);
+        loadAndPlayTrack(0);
         return;
     }
 
@@ -43,19 +90,67 @@ function togglePlayPause() {
     updatePlayButtonUI();
 }
 
-function updatePlayButtonUI() {
-    if (!playPauseBtn) return;
-    playPauseBtn.innerHTML = isPlaying
-        ? '<i class="fa-solid fa-pause"></i>'
-        : '<i class="fa-solid fa-play"></i>';
+function playNextTrack() {
+    const nextIndex = (currentTrackIndex + 1) % tracks.length;
+    loadAndPlayTrack(nextIndex);
 }
 
-if (playPauseBtn) {
-    playPauseBtn.addEventListener('click', togglePlayPause);
+function playPrevTrack() {
+    const prevIndex = (currentTrackIndex - 1 + tracks.length) % tracks.length;
+    loadAndPlayTrack(prevIndex);
+}
+
+function updatePlayButtonUI() {
+    if (!playBtn) return;
+    playBtn.innerHTML = isPlaying
+        ? '<i class="fa-solid fa-pause" aria-hidden="true"></i>'
+        : '<i class="fa-solid fa-play" aria-hidden="true"></i>';
+}
+
+// Player Control Event Listeners
+if (playBtn) playBtn.addEventListener('click', togglePlayPause);
+if (nextBtn) nextBtn.addEventListener('click', playNextTrack);
+if (prevBtn) prevBtn.addEventListener('click', playPrevTrack);
+
+if (audioPlayer) {
+    if (volumeSlider) {
+        audioPlayer.volume = volumeSlider.value;
+    }
+
+    audioPlayer.addEventListener('loadedmetadata', () => {
+        if (totalDurationEl) {
+            totalDurationEl.textContent = formatTime(audioPlayer.duration);
+        }
+    });
+
+    audioPlayer.addEventListener('timeupdate', () => {
+        if (currentTimeEl) {
+            currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+        }
+        if (progressBar && audioPlayer.duration) {
+            progressBar.value = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+        }
+    });
+
+    audioPlayer.addEventListener('ended', playNextTrack);
+}
+
+if (progressBar && audioPlayer) {
+    progressBar.addEventListener('input', () => {
+        if (audioPlayer.duration) {
+            audioPlayer.currentTime = (progressBar.value / 100) * audioPlayer.duration;
+        }
+    });
+}
+
+if (volumeSlider && audioPlayer) {
+    volumeSlider.addEventListener('input', () => {
+        audioPlayer.volume = volumeSlider.value;
+    });
 }
 
 // Helper to build a track card (used by both Home and Search pages)
-function createTrackCard(track) {
+function createTrackCard(track, index) {
     const trackElement = document.createElement('div');
     trackElement.classList.add('track-item');
     trackElement.innerHTML = `
@@ -69,7 +164,7 @@ function createTrackCard(track) {
         </button>
     `;
 
-    trackElement.addEventListener('click', () => loadAndPlayTrack(track));
+    trackElement.addEventListener('click', () => loadAndPlayTrack(index));
     return trackElement;
 }
 
@@ -79,8 +174,8 @@ function createTrackCard(track) {
 const homeTrackList = document.getElementById('track-list');
 
 if (homeTrackList) {
-    tracks.forEach(track => {
-        homeTrackList.appendChild(createTrackCard(track));
+    tracks.forEach((track, index) => {
+        homeTrackList.appendChild(createTrackCard(track, index));
     });
 }
 
@@ -101,7 +196,8 @@ if (searchResultsContainer && searchInput) {
         }
 
         results.forEach(track => {
-            searchResultsContainer.appendChild(createTrackCard(track));
+            const originalIndex = tracks.indexOf(track);
+            searchResultsContainer.appendChild(createTrackCard(track, originalIndex));
         });
     }
 
