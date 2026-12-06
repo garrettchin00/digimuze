@@ -6,82 +6,85 @@
 /* ---------- CSS Variables ---------- */
 :root {
   /* Theme Colors */
-    --red: #c72615;
-    --white: #fff;
-    --black: #020202;
-    --gray: #939393;
-    --dk-gray: #222;
+  --red: #c72615;
+  --red-dark: #9e1c0f;
+  --white: #fff;
+  --black: #020202;
+  --gray: #939393;
+  --lt-med-gray: #ccc;
+  --dk-gray: #222;
 
-    /* Other Colors */
-    --lt-gray: #f2f2f2;
-    --purple: #6b1869;
-    --magenta: #eb1cf0;
-    --orange: #f97316;
-    --box-shadow-sm: -3px 3px 6px var(--lt-med-gray);
-    --box-shadow-lg: -6px 6px 10px var(--lt-med-gray);
+  /* Other Colors */
+  --lt-gray: #f2f2f2;
+  --purple: #6b1869;
+  --magenta: #eb1cf0;
+  --orange: #f97316;
+  --box-shadow-sm: -3px 3px 6px rgba(0, 0, 0, 0.35);
+  --box-shadow-lg: -6px 6px 10px rgba(0, 0, 0, 0.45);
 
-    /* ----- FONTS ----- */
-    --font-family: 'Cabin', 'Open Sans', sans-serif;
+  /* Fonts */
+  --font-family: 'Cabin', 'Open Sans', sans-serif;
 }
 
-/* ---------- Body Styles ---------- */
-body {
+/* ---------- Global Reset & Base Styles ---------- */
+*, *::before, *::after {
   box-sizing: border-box;
+}
+
+body {
   font-size: 1.1rem;
   font-family: var(--font-family);
   margin: 0;
-  padding: 0;
-  display: grid;
-  place-items: center;       /* Centers the search bar vertically & horizontally */
+  padding: 0 0 110px 0; /* Bottom padding prevents content from hiding behind player bar */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   min-height: 100vh;
   background-image: url('images/dj-with-headphones-from-behind-at-electronic-music-festival-picjumbo-com.jpg');
+  background-color: var(--black);
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
   background-attachment: fixed;
+  color: var(--white);
 }
 
 /* Text Styles */
 p {
-  display: grid;
-  margin-block-start: 1em;
-  margin-block-end: 1em;
-  margin-inline-start: 0px;
-  margin-inline-end: 0px;
-  margin: 0 auto;
-  unicode-bidi: isolate;
+  margin: 0 auto 1em auto;
   font-size: 1rem;
   font-family: 'Open Sans', sans-serif;
   color: var(--white);
   text-align: left;
 }
 
-/* ---------- Header Styles ---------- */
+/* ---------- Header & Navigation ---------- */
 header {
   padding: 1rem;
-  width: 968px;
+  width: 100%;
+  max-width: 968px;
   margin: 0 auto;
   background-color: var(--red);
-  justify-content: space-between;
-  align-items: center;
   position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
-/* ----- HEADING STYLES ----- */
 h1 {
-  font-size: 3rem;
+  font-size: 2.75rem;
   text-align: center;
   color: var(--white);
   font-family: var(--font-family);
+  margin: 0 0 0.5rem 0;
 }
 
 h2 {
-  font-size: 2.5rem;
+  font-size: 2rem;
   text-align: center;
   color: var(--white);
   font-family: var(--font-family);
 }
-/* ---------- Nav Ul Styles --------- */
+
 nav {
   color: var(--white);
   font-family: var(--font-family);
@@ -91,309 +94,350 @@ nav ul {
   list-style-type: none;
   padding-left: 0;
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 1.25rem;
   margin: 0 auto;
-  float: none;
   justify-content: center;
 }
 
-/* ---------- Main H2 Styles ---------- */
-main h2 {
-  font-size: 1rem;
-  padding: 0;
-  width: fit-content;
-  margin: 0;
-  background-color: var(--red);
-  color: var(--white);
-}
-
-/* ---------- List Styles ---------- */
-li {
-  display: block;
-  text-align: left;
-  color: var(--white);
-  font-size: 1.25rem;
+nav li {
+  font-size: 1.15rem;
   font-weight: bold;
-  font-family: 'Cabin', sans-serif;
 }
 
-li a {
+nav li a {
   text-decoration: none;
   color: var(--white);
-  font-family: 'Cabin', sans-serif;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
 }
 
-/* 1. Centers the search bar container horizontally */
-.music-search-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    padding: 20px 0;
+nav li a:hover,
+nav li a.active {
+  background-color: var(--red-dark);
 }
 
-/* 2. Keeps the input and search button aligned side-by-side */
-.search-form {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    max-width: 500px; /* Controls how wide the search bar gets */
+/* ---------- Main App Container ---------- */
+.app-container {
+  width: 100%;
+  max-width: 968px;
+  padding: 1.5rem 1rem;
+  margin: 0 auto;
 }
 
-/* 3. Makes the text box fill the remaining width inside the form */
-.search-input {
-    flex: 1;
-    padding: 10px 15px;
-    font-size: 16px;
-    border: 1px solid var(--white);
-    border-right: none;
-    border-radius: 20px 0 0 20px; /* Rounded left corners */
-    outline: none;
+.main-content header {
+  background-color: transparent;
+  position: static;
+  padding: 0 0 1rem 0;
 }
 
-/* 4. Styles the attached search button */
-.search-button {
-    padding: 10px 18px;
-    font-size: 16px;
-    border: 1px solid var(--white);
-    border-radius: 0 20px 20px 0; /* Rounded right corners */
-    background-color: var(--red);
-    color: var(--white);
-    cursor: pointer;
+main h2 {
+  font-size: 1.5rem;
+  padding: 0.4rem 0.9rem;
+  width: fit-content;
+  margin: 0 0 1rem 0;
+  background-color: var(--red);
+  color: var(--white);
+  border-radius: 4px;
 }
 
-.search-button:hover {
-    background-color: var(--red);
+/* ---------- Track List & Track Cards (Rendered by scripts.js) ---------- */
+.track-list,
+#search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 700px;
+  margin: 1rem auto;
 }
 
-/* Main container for the search bar */
-.music-search-container {
+.track-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background-color: rgba(34, 34, 34, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.track-item:hover {
+  background-color: var(--dk-gray);
+  border-color: var(--red);
+  transform: translateY(-1px);
+}
+
+.track-item img {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.track-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-details h4 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.05rem;
+  color: var(--white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-details p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--lt-med-gray);
+}
+
+.play-track-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--red);
+  color: var(--white);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 90vw;                
-  max-width: 500px;
+  cursor: pointer;
   flex-shrink: 0;
-  margin: 0 auto;
-  box-sizing: border-box;
+  transition: background-color 0.2s ease;
 }
 
-/* Form wrapper */
+.play-track-btn:hover {
+  background-color: var(--red-dark);
+}
+
+.no-results {
+  text-align: center;
+  padding: 1.5rem;
+  background-color: rgba(34, 34, 34, 0.85);
+  border-radius: 8px;
+}
+
+/* ---------- Search Bar ---------- */
+.music-search-container,
+.search-music-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90%;
+  max-width: 500px;
+  margin: 1rem auto;
+}
+
 .search-form {
   display: flex;
   align-items: center;
   width: 100%;
+  height: 48px;
   background-color: var(--dk-gray);
   border-radius: 50px;
-  padding: 5px 15px;
+  padding: 4px 14px;
   border: 1px solid var(--lt-gray);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  box-sizing: border-box;
 }
 
-/* Focus effect on the form */
 .search-form:focus-within {
   border-color: var(--red);
-  box-shadow: 0 0 8px var(--lt-gray);
+  box-shadow: 0 0 8px rgba(199, 38, 21, 0.6);
 }
 
-/* Placeholder text color */
-.search-input::placeholder {
-  color: var(--lt-gray);
-}
-
-/* Search submit button */
-.search-button {
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
   background: transparent;
   border: none;
   outline: none;
+  color: var(--white);
+  font-size: 0.95rem;
+  font-family: 'Open Sans', sans-serif;
+  padding: 0 10px;
+}
+
+.search-input::placeholder {
+  color: var(--lt-med-gray);
+}
+
+.search-button {
+  background: transparent;
+  border: none;
   color: var(--lt-gray);
   cursor: pointer;
-  font-size: 16px;
+  font-size: 1rem;
   padding: 8px;
   transition: color 0.2s ease;
 }
 
-.player-controls {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 20px;
-  color: var(--white);
+.search-button:hover {
+  color: var(--red);
 }
 
-.control-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 20px;
-  color: var(--white);
-}
-
-.control-buttons [aria-label] {
-  font-size: 1.5rem;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-.progress-container {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 20px;
+/* ---------- Bottom Persistent Media Player Bar ---------- */
+.player-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
   width: 100%;
-  max-width: 500px;
-  color: var(--white);
-}
-
-.volume-container {
+  background-color: rgba(15, 15, 15, 0.96);
+  border-top: 2px solid var(--red);
+  padding: 0.75rem 1.5rem;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  margin-top: 20px;
-  width: 100%;
-  max-width: 500px;
+  justify-content: space-between;
+  gap: 1rem;
+  z-index: 200;
   color: var(--white);
 }
 
 .current-track-info {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  margin-top: 20px;
-  color: var(--white);
+  gap: 0.75rem;
+  min-width: 180px;
 }
 
-/* Search results container */
-#search-results {
-  margin-top: 20px;
-  width: 100%;
-  max-width: 500px;
-  color: var(--white);
-}
-
-#search-results ul {
-  list-style-type: none;
-  padding-left: 0;
-}
-
-#search-results li {
-  padding: 10px;
-  border-bottom: 1px solid var(--lt-gray);
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-#search-results li:hover {
+#player-cover {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 6px;
   background-color: var(--dk-gray);
 }
 
-
-/* Search */
-.search-page {
-  box-sizing: border-box;
-  font-size: 1.1rem;
-  font-family: var(--font-family);
+#player-title {
   margin: 0;
-  padding: 0;
-  display: grid;
-  place-items: center;       /* Centers the search bar vertically & horizontally */
-  min-height: 100vh;
-  background-image: url('images/wavy-background-violet-smokey-lines/3551431.jpg');
-  background-color: var(--gray);
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-attachment: fixed;
+  font-size: 1rem;
+  color: var(--white);
 }
 
-.search-main {
-  flex: 1;
+#player-artist {
+  margin: 0.15rem 0 0 0;
+  font-size: 0.85rem;
+  color: var(--lt-med-gray);
+}
+
+.player-controls {
   display: flex;
-  justify-content: center; 
+  flex: 1;
   align-items: center;
-  min-height: 100vh;
+  justify-content: center;
+  gap: 1.25rem;
+  max-width: 720px;
 }
 
-.search-music-container {
+.control-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.control-buttons button {
+  background: transparent;
+  border: none;
+  color: var(--white);
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0.35rem;
+  transition: color 0.2s ease;
+}
+
+.control-buttons button:hover {
+  color: var(--red);
+}
+
+.control-buttons .play-main {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--red);
+  color: var(--white);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 90vw;
-  max-width: 500px;
-  flex-shrink: 0; 
-  margin: 0 auto;
-  box-sizing: border-box;
 }
 
-.search-form {
-  display: flex;
-  width: 100%;
-}
-
-.search-music-container .search-form,
-.music-search-container .search-form {
-  display: flex;
-  width: 100%;
-  height: 48px;
-  box-sizing: border-box;
-}
-
-.search-music-container .search-input,
-.music-search-container .search-input {
-  flex: 1;
-  width: 100%;
-  height: 100%;
-  padding: 0 16px;
-  font-size: 16px;
-  box-sizing: border-box;
-  background: transparent;
-  border: none;
-  outline: none;
+.control-buttons .play-main:hover {
+  background-color: var(--red-dark);
   color: var(--white);
-  font-size: 14px;
-  padding: 10px;
 }
 
-.search-music-container .search-button,
-.music-search-container .search-button {
-  width: 50px;
-  height: 100%;
-  box-sizing: border-box;
-}
-
-.search-music-container input,
-.music-search-container input {
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   flex: 1;
-  min-width: 0;
-  width: 100%;
-  box-sizing: border-box;
+  min-width: 160px;
+  font-size: 0.85rem;
 }
 
-.login-page, .signup-page {
-  box-sizing: border-box;
-  font-size: 1.1rem;
-  font-family: var(--font-family);
-  margin: 0;
-  padding: 0;
-  display: grid;
-  place-items: center;       /* Centers the search bar vertically & horizontally */
-  min-height: 100vh;
-  background-image: url('images/wavy-background-violet-smokey-lines/3551431.jpg');
-  background-color: var(--gray);
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-attachment: fixed;
+.progress-container input[type="range"],
+.volume-container input[type="range"] {
+  accent-color: var(--red);
+  cursor: pointer;
 }
-/* Login and Signup Forms */
+
+.progress-container input[type="range"] {
+  flex: 1;
+}
+
+.volume-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 120px;
+}
+
+.volume-container input[type="range"] {
+  width: 80px;
+}
+
+/* ---------- Secondary Page Backgrounds ---------- */
+.search-page,
+.login-page,
+.signup-page,
+.about,
+.contact {
+  background-image: url('images/wavy-background-violet-smokey-lines/3551431.jpg');
+  background-color: var(--dk-gray);
+}
+
+.search-main,
+.about-main,
+.contact-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 2rem 1rem;
+}
+
+/* ---------- Login and Signup Forms ---------- */
 .login .login-form,
 .signup .signup-form {
   display: block;
-  max-width: 350px;
+  width: 100%;
+  max-width: 380px;
   margin: 0 auto;
-  padding: 0.5rem;
-  font-size: 1.1rem;
+  padding: 1.5rem;
+  background-color: rgba(34, 34, 34, 0.9);
+  border-radius: 8px;
+  font-size: 1.05rem;
   color: var(--white);
   font-family: var(--font-family);
   text-align: left;
@@ -402,7 +446,7 @@ li a {
 .login .login-form input,
 .signup .signup-form input {
   width: 100%;
-  padding: 0.5rem;
+  padding: 0.6rem;
   margin-bottom: 1rem;
   border: 1px solid var(--lt-gray);
   border-radius: 4px;
@@ -422,12 +466,11 @@ li a {
 .login .login-form a,
 .signup .signup-form a {
   color: var(--white);
-  text-decoration: none;
+  text-decoration: underline;
 }
 
 .login .login-form a:hover,
 .signup .signup-form a:hover {
-  text-decoration: none;
   color: var(--red);
 }
 
@@ -435,16 +478,17 @@ li a {
 .signup-form p {
   margin-top: 1rem;
   font-size: 0.9rem;
-  color: var(--white);
-  font-family: var(--font-family);
 }
 
 .login-form button,
-.signup-form button {
+.signup-form button,
+.login-form .login-button,
+.signup-form .signup-button,
+.contact-form-submit {
   background-color: var(--red);
   color: var(--white);
   border: none;
-  padding: 0.5rem 1rem;
+  padding: 0.6rem 1.2rem;
   font-size: 1rem;
   cursor: pointer;
   border-radius: 4px;
@@ -453,26 +497,11 @@ li a {
 }
 
 .login-form button:hover,
-.signup-form button:hover {
-  background-color: darken(var(--red), 10%);
-  color: var(--white);
-}
-
-.login-form .login-button,
-.signup-form .signup-button {
-  background-color: var(--red);
-  color: var(--white);
-  border: none;
-  padding: 0.5rem 1rem;
-  font-size: 1rem;
-  cursor: pointer;
-  border-radius: 4px;
-  transition: background-color 0.3s ease;
-}
-
+.signup-form button:hover,
 .login-form .login-button:hover,
-.signup-form .signup-button:hover {
-  background-color: darken(var(--red), 10%);
+.signup-form .signup-button:hover,
+.contact-form-submit:hover {
+  background-color: var(--red-dark);
 }
 
 label {
@@ -483,63 +512,52 @@ label {
   color: var(--white);
 }
 
-button[type="submit"] {
-  color: var(--white);
-  border: none;
-  padding: 0.5rem 1rem;
-  font-size: 1rem;
-  cursor: pointer;
-  border-radius: 4px;
-  transition: background-color 0.3s ease;
-}
-
-.contact-form-submit {
-  background-color: var(--red);
-  color: var(--white);
-  border: none;
-  padding: 0.5rem 1rem;
-  font-family: var(--font-family);
-  font-size: 1rem;
-  cursor: pointer;
-  border-radius: 4px;
-  transition: background-color 0.3s ease;
-}
-
-/* ---------- Footer Styles ---------- */
-footer {
-  padding: 1rem;
-  width: 968px;
-  margin: 0 auto;
+/* ---------- About, Contact & Footer Styles ---------- */
+.about p,
+.contact p {
+  font-size: 1.15rem;
+  line-height: 1.6;
   text-align: center;
-  font-family: 'Open Sans', sans-serif;
+  max-width: 600px;
+}
+
+.about-container,
+.contact-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 90%;
+  max-width: 600px;
+  margin: 0 auto;
 }
 
 .about-footer,
 .contact-footer {
-  padding: 1rem;
-  width: 968px;
-  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  width: 100%;
+  max-width: 968px;
+  margin: 2rem auto 0 auto;
   background-color: var(--white);
+  color: var(--black);
   text-align: center;
-  padding-top: 2rem;
   font-family: 'Open Sans', sans-serif;
 }
 
 .about-footer h2,
 .contact-footer h2 {
-  margin: 0 auto;
+  margin: 0 auto 1rem auto;
   font-size: 1.35rem;
-  line-height: 1;
-  grid-column: 1/-1;
   color: var(--black);
 }
 
 .about footer section,
 .contact footer section {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.5rem 1rem;
-  width: 520px;
+  width: 100%;
+  max-width: 520px;
   text-align: center;
   margin: 0 auto 1rem auto;
 }
@@ -561,120 +579,71 @@ footer {
 .contact footer p {
   margin: 0 auto;
   font-size: 1rem;
-}
-
-.about, .contact {
-  box-sizing: border-box;
-  font-size: 1.1rem;
-  font-family: var(--font-family);
-  margin: 0;
-  padding: 0;
-  display: grid;
-  place-items: center;       /* Centers the search bar vertically & horizontally */
-  min-height: 100vh;
-  background-image: url('images/wavy-background-violet-smokey-lines/3551431.jpg');
-  background-color: var(--gray);
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-attachment: fixed;
-}
-
-.about-main, .contact-main {
-  flex: 1;
-  display: flex;
-  justify-content: center; 
-  align-items: center;
-  min-height: 100vh;
-}
-
-.about p, .contact p {
-  font-size: 1.2rem;
-  line-height: 1.5;
-  color: var(--white);
-  font-family: var(--font-family);
+  color: var(--black);
   text-align: center;
-  max-width: 600px;
-  margin: 0 auto;
 }
 
-.about-container, .contact-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 90vw;
-  max-width: 500px;
-  flex-shrink: 0; 
-  margin: 0 auto;
-  box-sizing: border-box;
-}
-
-/* ---------- Button Styles ---------- */
+/* ---------- Submit Button ---------- */
 #submit.button {
   background-color: var(--red);
   border-radius: 5px;
   padding: 10px;
   text-decoration: none;
-  color: var(--black);
-  font-size: 1.5em;
-  display: grid;
+  color: var(--white);
+  font-size: 1.25rem;
+  display: inline-block;
   text-align: center;
-  width: 300px;
+  width: 100%;
+  max-width: 300px;
   border: 2px solid var(--white);
   font-family: var(--font-family);
+  cursor: pointer;
 }
 
 #submit.button:hover {
-  border-color: var(--red);
-  color: var(--red);
+  background-color: var(--red-dark);
+  border-color: var(--white);
 }
 
-#submit.button:focus {
-  box-shadow: var(--box-shadow-lg);
-  border: 2px solid var(--purple);
-}
-
-#submit.button:active {
-  box-shadow: var(--box-shadow-sm);
-  border: 2px solid var(--purple);
-}
-
-#submit.button a {
-  color: var(--red);
-  text-decoration: none;
-}
-
-#submit.button a:hover {
-  color: var(--red);
-  text-decoration-color: var(--black);
-}
-
-#submit.button a:focus {
-  box-shadow: var(--box-shadow-lg);
-  border: 2px solid var(--gray);
+/* ---------- Accessibility Focus Ring ---------- */
+:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
 }
 
 /* ---------- Responsive Styles ---------- */
-@media (max-width: 768px){
-  main{
-    width: 90%;
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 160px; /* Extra room when player bar wraps onto 2 rows */
   }
-  header, footer{
-    width: 90%;
-  }
-  nav ul{
+
+  nav ul {
     flex-direction: column;
+    align-items: center;
     gap: 0.5rem;
   }
-  #contact ul{
+
+  .player-bar {
     flex-direction: column;
-    gap: 0.5rem;
+    align-items: stretch;
+    padding: 0.75rem 1rem;
   }
-  iframe{
+
+  .player-controls {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .volume-container {
+    display: none; /* Saves space on small mobile screens */
+  }
+
+  .about footer section,
+  .contact footer section {
+    grid-template-columns: 1fr;
+  }
+
+  iframe {
     display: none;
   }
-}
-
-/* ---------- Accessibility Styles ---------- */*{
-  outline: none;
 }
