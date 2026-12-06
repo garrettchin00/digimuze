@@ -226,3 +226,16 @@ if (searchResultsContainer && searchInput) {
         filterTracks(searchInput.value);
     });
 }
+
+// ==========================================
+// 4. PROFILE PAGE LOGIC (profile.html)
+// ==========================================
+const profileUsernameEl = document.getElementById('profile-username');
+const profileEmailEl = document.getElementById('profile-email');
+
+// Mock user data for demonstration purposes
+const mockUserData = {
+    username: "demo_user",
+    email: "demo_user@example.com"
+};
+// ==========================================
