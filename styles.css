@@ -415,9 +415,17 @@ main h2 {
   background-color: var(--dk-gray);
 }
 
+.login-page,
+.signup-page,
+.about,
+.contact {
+  padding-bottom: 0; /* No persistent player bar on these pages */
+}
+
 .search-main,
 .about-main,
-.contact-main {
+.contact-main,
+.login {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -427,13 +435,14 @@ main h2 {
   padding: 2rem 1rem;
 }
 
-/* ---------- Login and Signup Forms ---------- */
+/* ---------- Login, Signup, and Contact Forms ---------- */
 .login .login-form,
-.signup .signup-form {
+.signup .signup-form,
+#contact-form {
   display: block;
   width: 100%;
-  max-width: 380px;
-  margin: 0 auto;
+  max-width: 420px;
+  margin: 1rem auto;
   padding: 1.5rem;
   background-color: rgba(34, 34, 34, 0.9);
   border-radius: 8px;
@@ -444,7 +453,9 @@ main h2 {
 }
 
 .login .login-form input,
-.signup .signup-form input {
+.signup .signup-form input,
+#contact-form input,
+#contact-form textarea {
   width: 100%;
   padding: 0.6rem;
   margin-bottom: 1rem;
@@ -457,7 +468,9 @@ main h2 {
 }
 
 .login .login-form input:focus,
-.signup .signup-form input:focus {
+.signup .signup-form input:focus,
+#contact-form input:focus,
+#contact-form textarea:focus {
   outline: none;
   border-color: var(--red);
   box-shadow: 0 0 5px var(--red);
@@ -546,7 +559,8 @@ label {
 
 .about-footer h2,
 .contact-footer h2 {
-  margin: 0 auto 1rem auto;
+  grid-column: 1 / -1;
+  margin: 0 auto 0.75rem auto;
   font-size: 1.35rem;
   color: var(--black);
 }
@@ -615,6 +629,13 @@ label {
 @media (max-width: 768px) {
   body {
     padding-bottom: 160px; /* Extra room when player bar wraps onto 2 rows */
+  }
+
+  .login-page,
+  .signup-page,
+  .about,
+  .contact {
+    padding-bottom: 0;
   }
 
   nav ul {

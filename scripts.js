@@ -239,3 +239,21 @@ const mockUserData = {
     email: "demo_user@example.com"
 };
 // ==========================================
+// 5. CONTACT PAGE LOGIC (contact.html)
+// ==========================================
+const contactForm = document.querySelector('.contact-form');
+const contactMessageEl = document.getElementById('contact-message');
+
+if (contactForm) {
+    const contactForm = document.getElementById('contact-form');
+    const contactMessage = document.getElementById('contact-message');
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const senderName = document.getElementById('name').value.trim();
+            contactMessage.textContent = `Thanks, ${senderName}! Your message has been received.`;
+            contactMessage.style.color = '#4ade80';
+            contactForm.reset();
+        });
+    }
+}
