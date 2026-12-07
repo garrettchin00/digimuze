@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Welcome to DigiMuze!">
+        <meta name="description" content="Manage your DigiMuze profile, subscription, and top artists.">
         <title>DigiMuze - My Profile</title>
         <meta name="author" content="Garrett Chin">
         <link rel="stylesheet" href="styles.css">
@@ -16,7 +16,7 @@
         <script src="scripts.js" defer></script>
     </head>
 
-    <body>
+    <body class="profile-page">
         <header>
             <!-- Sidebar Navigation -->
             <aside class="sidebar">
@@ -25,9 +25,10 @@
                     <ul>
                         <li><a href="index2.html"><i class="fa-solid fa-house"></i> Home</a></li>
                         <li><a href="search2.html"><i class="fa-solid fa-magnifying-glass"></i> Search</a></li>
-                        <li><a href="about2.html" class="active"><i class="fa-solid fa-info-circle"></i> About</a></li>
+                        <li><a href="about2.html"><i class="fa-solid fa-info-circle"></i> About</a></li>
                         <li><a href="contact2.html"><i class="fa-solid fa-envelope"></i> Contact</a></li>
                         <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                        <li><a href="upload.html"><i class="fa-solid fa-cloud-upload-alt"></i> Upload</a></li>
                         <li><a href="profile.html" class="active"><i class="fa-solid fa-user"></i> Profile</a></li>
                         <li><a href="logout.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
                     </ul>
@@ -35,16 +36,16 @@
             </aside>
         </header>
           
-        <div class="container">
+        <div class="profile-container">
             <!-- User Header -->
-            <header class="profile-header">
-                <img src="https://placeholder.com" alt="User Avatar" class="avatar">
+            <div class="profile-header">
+                <img src="images/persona5.jpg" alt="User Avatar" class="avatar">
                 <div class="profile-meta">
                     <span class="badge">Premium Listener</span>
-                    <h1>Garrett Chin</h1>
+                    <h2>Garrett Chin</h2>
                     <p class="stats">14 Public Playlists &bull; 320 Followers &bull; 185 Following</p>
                 </div>
-            </header>
+            </div>
 
             <!-- Content Grid -->
             <main class="grid-layout">
@@ -54,12 +55,12 @@
                     <form id="profile-form">
                         <div class="form-group">
                             <label for="username">Display Name</label>
-                            <input type="text" id="username" value="Garrett Chin">
+                            <input type="text" id="username" value="Garrett Chin" required>
                         </div>
                         
                         <div class="form-group">
                             <label for="email">Email Address</label>
-                            <input type="email" id="email" value="garrettchin00@gmail.com">
+                            <input type="email" id="email" value="garrettchin00@gmail.com" required>
                         </div>
                         
                         <div class="form-group">
@@ -71,30 +72,30 @@
                             </select>
                         </div>
                         <button type="submit" class="btn-primary">Save Changes</button>
+                        <p id="profile-message" style="font-weight: bold;"></p>
                     </form>
                 </section>
 
                 <!-- Subscription & Top Artists -->
-                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div class="profile-side-cards">
                     <section class="card">
-                    <h2>Subscription Plan</h2>
-                    <div class="plan-box">
-                        <strong>StreamBeats Individual</strong>
-                        <p style="font-size: 0.85rem; color: var(--text-muted);">
-                        Ad-free listening, offline downloads, and unlimited skips. Next billing date: Dec 19, 2026.
-                        </p>
-                    </div>
+                        <h2>Subscription Plan</h2>
+                        <div class="plan-box">
+                            <strong>DigiMuze Individual</strong>
+                            <p class="plan-details">
+                                Ad-free listening, offline downloads, and unlimited skips. Next billing date: Dec 19, 2026.
+                            </p>
+                        </div>
                     </section>
 
                     <section class="card">
                         <h2>Top Artists This Month</h2>
                         <ul class="item-list">
-                            <li><span>1. Daft Punk</span> <span class="stats">42 plays</span></li>
-                            <li><span>2. Tame Impala</span> <span class="stats">31 plays</span></li>
-                            <li><span>3. Phoebe Bridgers</span> <span class="stats">27 plays</span></li>
+                            <li><span>1. Lyn & Shoji Meguro</span> <span class="stats">42 plays</span></li>
+                            <li><span>2. Linkin Park</span> <span class="stats">31 plays</span></li>
+                            <li><span>3. The Soundlings</span> <span class="stats">27 plays</span></li>
                         </ul>
                     </section>
-
                 </div>
             </main>
         </div>
