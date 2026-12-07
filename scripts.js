@@ -270,3 +270,45 @@ if (settingsForm) {
         settingsMessage.style.color = '#4ade80';
     });
 }
+
+// ==========================================
+// 7. Upload PAGE LOGIC (upload.html)
+// ==========================================
+const uploadForm = document.getElementById('upload-form');
+const uploadMessage = document.getElementById('upload-message');
+if (uploadForm) {
+    uploadForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        uploadMessage.textContent = 'Your track has been uploaded successfully!';
+        uploadMessage.style.color = '#4ade80';
+        uploadForm.reset();
+    });
+}
+
+// ==========================================
+
+// ==========================================
+// 8. LOGOUT PAGE LOGIC (logout.html)
+// ==========================================
+const logoutMessageEl = document.getElementById('logout-message');
+if (logoutMessageEl) {
+    logoutMessageEl.textContent = 'You have been successfully logged out.';
+    logoutMessageEl.style.color = '#4ade80';
+}
+
+// Handle redirect to login page
+const loginRedirectButton = document.getElementById('login-redirect-button');
+if (loginRedirectButton) {
+    loginRedirectButton.addEventListener('click', () => {
+        window.location.href = 'login.html';
+    });
+}
+
+// Handle redirect to home page
+const homeRedirectButton = document.getElementById('home-redirect-button');
+if (homeRedirectButton) {
+    homeRedirectButton.addEventListener('click', () => {
+        window.location.href = 'index.html';
+    });
+}
+// ==========================================

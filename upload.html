@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>DigiMuze - Upload</title>
+        <meta name="author" content="Garrett Chin">
+        <link rel="stylesheet" href="styles.css">
+        <!-- FontAwesome for Control Icons -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <!-- FAVICON -->
+        <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+        <!-- GOOGLE FONTS LINKS -->
+        <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+        <script src="scripts.js" defer></script>
+    </head>
+
+    <body>
+        <header>
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar">
+                <h1>DigiMuze</h1>
+                <nav>
+                    <ul>
+                        <li><a href="index2.html"><i class="fa-solid fa-house"></i> Home</a></li>
+                        <li><a href="search2.html"><i class="fa-solid fa-magnifying-glass"></i> Search</a></li>
+                        <li><a href="about2.html"><i class="fa-solid fa-info-circle"></i> About</a></li>
+                        <li><a href="contact2.html"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+                        <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                        <li><a href="upload.html" class="active"><i class="fa-solid fa-cloud-upload-alt"></i> Upload</a></li>
+                        <li><a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a></li>
+                        <li><a href="logout.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+                    </ul>
+                </nav>
+            </aside>
+        </header>
+
+        <main id="upload">
+            <section id="upload-section">
+                <h2>Upload Your Music</h2>
+                <form id="upload-form" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="track-title">Track Title:</label>
+                        <input type="text" id="track-title" name="track-title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="artist-name">Artist Name:</label>
+                        <input type="text" id="artist-name" name="artist-name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="album-name">Album Name:</label>
+                        <input type="text" id="album-name" name="album-name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="genre">Genre:</label>
+                        <select id="genre" name="genre" required>
+                            <option value="">Select Genre</option>
+                            <option value="pop">Pop</option>
+                            <option value="rock">Rock</option>
+                            <option value="hiphop">Hip-Hop</option>
+                            <option value="jazz">Jazz</option>
+                            <option value="classical">Classical</option>
+                            <option value="electronic">Electronic</option>
+                            <option value="country">Country</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </body>
+</html>
