@@ -3,6 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Manage your DigiMuze account, playback, and privacy settings.">
         <title>DigiMuze - Settings</title>
         <meta name="author" content="Garrett Chin">
         <link rel="stylesheet" href="styles.css">
@@ -15,7 +16,7 @@
         <script src="scripts.js" defer></script>
     </head>
 
-    <body>
+    <body class="settings-page">
         <header>
             <!-- Sidebar Navigation -->
             <aside class="sidebar">
@@ -34,16 +35,38 @@
                 </nav>
             </aside>
         </header>
-        <main>
-            <section id="settings">
+
+        <main class="settings-main">
+            <section id="settings" class="settings-container">
                 <h2>Settings</h2>
-                <br><p>Welcome to the settings page! Here you can customize your experience on DigiMuze.<br>Adjust your preferences, manage your account, and explore various options to enhance your music journey.</p>
-                <div>
-                    View and edit your account settings, including personal information, password, and notification preferences.<br>
-                    Customize your music experience by adjusting playback settings, themes, and other preferences.<br>
-                    Manage your privacy settings to control who can see your activity and personal information.<br>
-                    Explore additional features and options to make the most out of your DigiMuze experience.<br>
-                </div>
+                <p>Customize your experience on DigiMuze by adjusting your account, playback, and privacy preferences.</p>
+
+                <form id="settings-form" class="settings-form">
+                    <label for="display-name">Display Name:</label>
+                    <input type="text" id="display-name" name="display-name" value="garrett00" required>
+
+                    <label for="audio-quality">Streaming Audio Quality:</label>
+                    <select id="audio-quality" name="audio-quality">
+                        <option value="standard">Standard (128 kbps)</option>
+                        <option value="high" selected>High (256 kbps)</option>
+                        <option value="lossless">Lossless (FLAC)</option>
+                    </select>
+
+                    <label for="profile-visibility">Profile Privacy:</label>
+                    <select id="profile-visibility" name="profile-visibility">
+                        <option value="public" selected>Public (Anyone can view playlists)</option>
+                        <option value="followers">Followers Only</option>
+                        <option value="private">Private</option>
+                    </select>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="email-notifications" checked>
+                        Receive email notifications for new releases and followers
+                    </label>
+
+                    <button type="submit" class="contact-form-submit">Save Settings</button>
+                    <p id="settings-message" style="font-weight: bold;"></p>
+                </form>
             </section>
         </main>
     </body>

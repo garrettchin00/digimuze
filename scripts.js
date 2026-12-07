@@ -257,3 +257,16 @@ if (contactForm) {
         });
     }
 }
+
+// ==========================================
+// 6. SETTINGS PAGE LOGIC (settings.html)
+// ==========================================
+const settingsForm = document.getElementById('settings-form');
+const settingsMessage = document.getElementById('settings-message');
+if (settingsForm) {
+    settingsForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        settingsMessage.textContent = 'Your DigiMuze settings have been saved!';
+        settingsMessage.style.color = '#4ade80';
+    });
+}
