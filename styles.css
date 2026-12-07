@@ -407,10 +407,13 @@ main h2 {
 
 /* ---------- Secondary Page Backgrounds ---------- */
 .search-page,
+.search2-page,
 .login-page,
 .signup-page,
 .about,
-.contact {
+.about2,
+.contact,
+.contact2 {
   background-image: url('images/wavy-background-violet-smokey-lines/3551431.jpg');
   background-color: var(--dk-gray);
 }
@@ -418,14 +421,20 @@ main h2 {
 .login-page,
 .signup-page,
 .about,
-.contact {
+.about2,
+.contact,
+.contact2 {
   padding-bottom: 0; /* No persistent player bar on these pages */
 }
 
 .search-main,
+.search2-main,
 .about-main,
+.about2-main,
 .contact-main,
-.login {
+.contact2-main,
+.login,
+.signup {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -527,7 +536,9 @@ label {
 
 /* ---------- About, Contact & Footer Styles ---------- */
 .about p,
-.contact p {
+.about2 p,
+.contact p,
+.contact2 p {
   font-size: 1.15rem;
   line-height: 1.6;
   text-align: center;
@@ -546,7 +557,9 @@ label {
 }
 
 .about-footer,
-.contact-footer {
+.about2-footer,
+.contact-footer,
+.contact2-footer {
   padding: 1.5rem 1rem;
   width: 100%;
   max-width: 968px;
@@ -558,7 +571,9 @@ label {
 }
 
 .about-footer h2,
-.contact-footer h2 {
+.about2-footer h2,
+.contact-footer h2,
+.contact2-footer h2 {
   grid-column: 1 / -1;
   margin: 0 auto 0.75rem auto;
   font-size: 1.35rem;
@@ -566,7 +581,9 @@ label {
 }
 
 .about footer section,
-.contact footer section {
+.about2 footer section,
+.contact footer section,
+.contact2 footer section {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.5rem 1rem;
@@ -577,7 +594,9 @@ label {
 }
 
 .about footer a,
-.contact footer a {
+.about2 footer a,
+.contact footer a,
+.contact2 footer a {
   padding: 0.5rem;
   color: var(--black);
   text-underline-offset: 4px;
@@ -585,12 +604,16 @@ label {
 }
 
 .about footer a:hover,
-.contact footer a:hover {
+.about2 footer a:hover,
+.contact footer a:hover,
+.contact2 footer a:hover {
   color: var(--red);
 }
 
 .about footer p,
-.contact footer p {
+.about2 footer p,
+.contact footer p,
+.contact2 footer p {
   margin: 0 auto;
   font-size: 1rem;
   color: var(--black);
@@ -634,7 +657,9 @@ label {
   .login-page,
   .signup-page,
   .about,
-  .contact {
+  .about2,
+  .contact,
+  .contact2 {
     padding-bottom: 0;
   }
 
@@ -660,7 +685,9 @@ label {
   }
 
   .about footer section,
-  .contact footer section {
+  .about2 footer section,
+  .contact footer section,
+  .contact2 footer section {
     grid-template-columns: 1fr;
   }
 
